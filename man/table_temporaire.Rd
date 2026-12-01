@@ -4,7 +4,7 @@
 \alias{table_temporaire}
 \title{Crée une table temporaire côté TERADATA}
 \usage{
-table_temporaire(df, nom_de_table)
+table_temporaire(df, nom_de_table, indexes = NULL)
 }
 \description{
 Utile si beaucoup de requêtes imbriquées car :

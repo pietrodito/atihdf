@@ -13,12 +13,17 @@ connect_teradata_if_necessary <- function() {
       # the$connection <- connection_return$result
 
       the$connection <- pRatihque::connection_database(
-        MechanismName = 'LDAP',
-        uid = rstudioapi::showPrompt("Utilisateur", "Vous êtes ?"),
-        pwd = rstudioapi::askForPassword("Mot de passe :"))
+        # Driver = "Teradata Database ODBC Driver 17.20",
+        # IANAAppCodePage = "106",
+        # MechanismName = 'LDAP'
+        # ,
+        # uid = rstudioapi::showPrompt("Utilisateur", "Vous êtes ?"),
+        # pwd = rstudioapi::askForPassword("Mot de passe :")
+        )
 
-      cli::cli_alert_success(
-        "Connecté au serveur !")
+      cli::cli_alert_success("Connecté au serveur !")
+
+      supprime_anciens_lien_tbl_teradata()
     } else {
       cli::cli_h1("Connexion au serveur {.emph TERADATA}")
       cli::cli_alert_info(

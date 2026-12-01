@@ -107,10 +107,10 @@ ct <-  function(schéma, ..., année = NULL, verbose = TRUE) {
 #' global.
 #'
 #'@export
-table_temporaire <- function(df, nom_de_table) {
+table_temporaire <- function(df, nom_de_table, indexes = NULL) {
 
   nom_de_table <- rlang::quo_name(rlang::enquo(nom_de_table))
-  dplyr::compute(df, nom_de_table, overwrite = TRUE)
+  dplyr::compute(df, nom_de_table, overwrite = TRUE, indexes = {{ indexes }})
 
   connection_to_assign <- dplyr::tbl(the$connection, I(nom_de_table))
 
@@ -139,4 +139,9 @@ copier_vers_teradata <- function(df, nom_de_table) {
          connection_to_assign,
          .GlobalEnv)
 
+}
+
+#'@export
+supprimer_table_teradata <- function(nom_de_table) {
+  DBI::dbRemoveTable(connexion(), nom_de_table)
 }

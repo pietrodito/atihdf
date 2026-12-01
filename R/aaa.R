@@ -46,7 +46,6 @@ supprime_anciens_lien_tbl_teradata <- function() {
   packageStartupMessage(" / ___ \\| |  | ||  _  | |_| |  _|" )
   packageStartupMessage("/_/   \\_\\_| |___|_| |_|____/|_|")
 
-  supprime_anciens_lien_tbl_teradata()
-
+  library(tidyverse)
 }
 
